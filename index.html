@@ -1,0 +1,21 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AulaVoz · Avisos escolares</title><link rel="stylesheet" href="/static/aula.css">
+<header><nav><strong class="brand">AulaVoz</strong><span id="identity"></span><button hidden id="logout">Salir</button></nav></header>
+<main><p id="feedback" role="status" aria-live="polite"></p>
+<section id="access"><div class="bookplate" aria-hidden="true"><div class="sun"></div><div class="books"><i></i><i></i><i></i><i></i></div></div><div class="signin"><h1>Entrar al tablero</h1><form id="login"><label>Usuario<input name="username" required autocomplete="username"></label><label>Contraseña<input type="password" name="password" required autocomplete="current-password"></label><button>Entrar</button></form>
+<details id="signup"><summary>Crear cuenta</summary>
+<p>Pide una invitación al administrador de tu escuela. Tu cuenta empezará con el rol de lector.</p>
+<form id="register"><label>Código de invitación<input name="code" required minlength="32" maxlength="32" spellcheck="false"></label>
+<label>Nombre de usuario<input name="username" required minlength="2" maxlength="80" autocomplete="username"></label>
+<label>Contraseña nueva (mínimo 12 caracteres)<input type="password" name="password" required minlength="12" maxlength="128" autocomplete="new-password"></label>
+<button>Registrar mi cuenta</button></form></details></div></section>
+<div id="board" hidden><div class="bar"><h1>Avisos escolares</h1><button id="new">Publicar aviso</button></div>
+<section id="editor" hidden><h2 id="editorTitle">Publicar aviso</h2><form id="edit"><label>Título<input name="title" maxlength="120" required></label><label>Mensaje<textarea name="body" maxlength="3000" required></textarea></label><button>Guardar</button> <button type="button" id="cancel">Cancelar</button></form></section>
+<div id="notices"></div><section id="history" hidden><h2 id="historyTitle"></h2><ol id="events"></ol></section>
+<section id="members" hidden><h2>Miembros de la escuela</h2><p>Invita a una persona para que elija su contraseña. El código sirve una vez y vence en 24 horas.</p><button id="invite">Generar invitación</button><output id="inviteCode" aria-live="polite"></output><div class="directory" tabindex="0" role="region" aria-label="Directorio de miembros">
+<table aria-label="Miembros de la escuela"><thead><tr><th scope="col">Usuario</th><th scope="col">Cuenta</th><th scope="col">Rol actual</th><th scope="col">Acción</th></tr></thead>
+<tbody id="users"></tbody></table></div>
+<p id="roleStatus" role="status"></p>
+<details class="roles-help"><summary>¿Qué permite cada rol?</summary>
+<dl><dt>Administrador</dt><dd>Gestiona miembros e invitaciones y consulta los avisos de su escuela.</dd>
+<dt>Capturista</dt><dd>Publica, edita y retira los avisos de su escuela.</dd>
+<dt>Lector</dt><dd>Consulta los avisos y su historial.</dd></dl></details><form id="add"><label>Nuevo usuario<input required name="username" minlength="2" maxlength="80"></label><label>Contraseña inicial<input required name="password" type="password" minlength="12" maxlength="128" autocomplete="new-password"></label><label>Rol<select name="role"><option value="lector">Lector</option><option value="capturista">Capturista</option><option value="admin">Administrador</option></select></label><button>Crear miembro</button></form></section></div></main><script type="module" src="/app.js"></script></html>
