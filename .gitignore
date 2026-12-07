@@ -1,0 +1,28 @@
+# Variables de entorno y configuración local
+.env
+.env.*
+!.env.example
+!.env.sample
+.npmrc
+
+# Credenciales y claves privadas
+.aws/
+.ssh/
+secrets/
+credentials/
+credentials
+credentials.*
+secrets.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+id_rsa
+id_ed25519
+*.tfstate
+*.tfstate.*
+
+# Datos locales de la aplicación
+*.sqlite3
+*.sqlite3-*
